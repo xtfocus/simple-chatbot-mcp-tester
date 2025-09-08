@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple MCP Chatbot
+
+A minimal test interface for interacting with MCP (Model Context Protocol) servers. This is designed as a simple testing tool, not a full-featured chatbot application.
+
+## Features
+
+- **MCP Server Connection**: Connect to MCP servers via SSE transport
+- **Tool Discovery**: Automatically discover and list available tools
+- **Tool Execution**: Execute MCP tools with simple command syntax
+- **Real-time Notifications**: Receive progress updates and notifications from the server
+- **Simple Chat Interface**: Basic chat UI for testing interactions
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- An MCP server running (like the one in `../mcp-server/`)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3002](http://localhost:3002) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Start your MCP server** (from the `../mcp-server/` directory):
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+2. **Connect to the server**:
+   - Enter the server URL (default: `http://localhost:3000/mcp`)
+   - Click "Connect"
 
-To learn more about Next.js, take a look at the following resources:
+3. **Use available tools**:
+   - Type `/help` to see available commands
+   - Type `/list` to see available tools
+   - Type `/<tool_name>` to execute a tool
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Example Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+/help          - Show available commands
+/list          - List available MCP tools
+/echo          - Execute the echo tool
+/roll_dice     - Execute the dice rolling tool
+/wait          - Execute the wait tool
+```
 
-## Deploy on Vercel
+## Architecture
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is a simple Next.js application with:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend**: React components for chat interface
+- **MCP Client**: Connection to MCP servers using the official SDK
+- **Real-time Updates**: SSE for notifications and progress updates
+- **Tool Management**: Discovery and execution of MCP tools
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js app directory
+├── components/          # React components
+│   └── chat-interface.tsx
+├── lib/                 # Utilities and services
+│   └── mcp-client.ts
+└── types/               # TypeScript type definitions
+    └── mcp.ts
+```
+
+## Limitations
+
+This is a **test interface**, not a production chatbot. It lacks:
+
+- User authentication
+- Chat history persistence
+- Advanced UI features
+- Error recovery
+- Production-ready error handling
+
+## Development Notes
+
+- Uses Next.js 15 with App Router
+- MCP SDK for server communication
+- Tailwind CSS for styling
+- TypeScript for type safety
+- Simple command-based tool execution
+
+## Testing with Your MCP Server
+
+1. Make sure your MCP server is running on `http://localhost:3000`
+2. The server should expose the `/mcp` endpoint for SSE connections
+3. Connect using the default URL in the interface
+4. Try executing tools like `echo`, `roll_dice`, or `wait`
